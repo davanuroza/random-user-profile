@@ -5,7 +5,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Fungsi untuk fetch data dari API
+  // fetch data dari API
   const fetchUser = async () => {
     setLoading(true);
     setError(null);
@@ -26,12 +26,11 @@ export default function App() {
     }
   };
 
-  // Fetch user saat component pertama kali dimuat
+  // Fetch user
   useEffect(() => {
     fetchUser();
   }, []);
 
-  // Loading state
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-900 flex items-center justify-center">
@@ -64,19 +63,14 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-900 py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-5xl font-bold text-white mb-2">
             Random User Profile
           </h1>
         </div>
-
-        {/* Profile Card */}
         <div className="bg-gray-800 rounded-3xl shadow-2xl overflow-hidden border border-gray-700 transform hover:scale-[1.02] transition-all duration-300">
-          {/* Cover Background */}
           <div className="h-40 bg-gradient-to-r from-gray-700 to-gray-600"></div>
           
-          {/* Profile Picture */}
           <div className="relative px-8 pb-8">
             <div className="flex justify-center">
               <div className="relative">
@@ -88,7 +82,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* User Info */}
             <div className="text-center mt-6">
               <h2 className="text-4xl font-bold text-white">
                 {user.name.title} {user.name.first} {user.name.last}
@@ -96,7 +89,6 @@ export default function App() {
               <p className="text-gray-400 text-lg mt-2">@{user.login.username}</p>
             </div>
 
-            {/* Stats */}
             <div className="grid grid-cols-3 gap-4 mt-8">
               <div className="text-center p-4 bg-gray-700 rounded-xl border border-gray-600 hover:bg-gray-650 transition-colors">
                 <p className="text-3xl font-bold text-white">{user.dob.age}</p>
@@ -112,9 +104,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Details Section */}
             <div className="mt-8 space-y-4">
-              {/* Email */}
               <div className="flex items-center p-4 bg-gray-700 rounded-xl border border-gray-600 hover:bg-gray-650 transition-colors">
                 <div className="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0">
                   <svg className="w-6 h-6 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +117,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Phone */}
               <div className="flex items-center p-4 bg-gray-700 rounded-xl border border-gray-600 hover:bg-gray-650 transition-colors">
                 <div className="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0">
                   <svg className="w-6 h-6 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -140,7 +129,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Cell */}
               <div className="flex items-center p-4 bg-gray-700 rounded-xl border border-gray-600 hover:bg-gray-650 transition-colors">
                 <div className="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0">
                   <svg className="w-6 h-6 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -153,7 +141,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Location */}
               <div className="flex items-center p-4 bg-gray-700 rounded-xl border border-gray-600 hover:bg-gray-650 transition-colors">
                 <div className="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0">
                   <svg className="w-6 h-6 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -169,7 +156,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Birthday */}
               <div className="flex items-center p-4 bg-gray-700 rounded-xl border border-gray-600 hover:bg-gray-650 transition-colors">
                 <div className="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0">
                   <svg className="w-6 h-6 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -189,7 +175,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Action Button */}
+            {/* Button */}
             <div className="mt-8">
               <button 
                 onClick={fetchUser}
